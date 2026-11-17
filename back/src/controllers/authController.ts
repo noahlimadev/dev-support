@@ -1,16 +1,8 @@
 import { Request, Response } from 'express'
 import bcypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
-import { PrismaClient } from '../generated/prisma/client.js'
-import { PrismaPg } from '@prisma/adapter-pg'
-import { Pool } from 'pg'
+import { prisma } from '../lib/prisma.js'
 import { registerSchema, loginSchema } from '../schemas/authSchema.js'
-
-
-const pool = new Pool({ connectionString: process.env.DATABASE_URL })
-const adapter = new PrismaPg(pool)
-
-const prisma = new PrismaClient({ adapter});
 
 function getJWTSecret(): string {
     const secret = process.env.JWT_SECRET
@@ -101,7 +93,7 @@ export async function getMe(req: Request, res: Response) {
             return res.status(404).json({ error: 'Usuário não encontrado'})
         }
 
-        return res.json({ user })
+        return res.json(user)
 
     } catch (error) {
         return res.status(500).json({ error: 'Erro interno no servidor'})
