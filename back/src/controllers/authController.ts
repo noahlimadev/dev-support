@@ -1,23 +1,30 @@
 import { Request, Response } from 'express'
 import bcypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
-import { PrismaClient } from '../generated/prisma/client.ts'
+import { PrismaClient } from '../generated/prisma/client.js'
 import { PrismaPg } from '@prisma/adapter-pg'
 import { Pool } from 'pg'
-import { registerSchema, loginSchema } from '../schemas/authSchema.ts'
-import { error } from 'node:console'
+import { registerSchema, loginSchema } from '../schemas/authSchema.js'
+
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL })
 const adapter = new PrismaPg(pool)
 
 const prisma = new PrismaClient({ adapter});
-const JWT_SECRET = process.env.JWT_SECRET
+
+function getJWTSecret(): string {
+    const secret = process.env.JWT_SECRET
+    if(!secret) {
+        throw new Error('Erro critico: JWT_SECRET não esta no .env')
+    }
+    return secret
+}
 
 export async function register(req: Request, res: Response){
     try {
         const data = registerSchema.parse(req.body)
 
-        const userExists = await prisma.user.findUnique({ where:{ data.email} })
+        const userExists = await prisma.user.findFirst({ where: { email: data.email} })
         if (userExists) {
             return res.status(400).json({ error: 'Email já cadastrado'})
         }
@@ -42,6 +49,61 @@ export async function register(req: Request, res: Response){
         if(error.errors){
             return res.status(400).json({ error: error.errors});
         }
+        return res.status(500).json({ error: 'Erro interno no servidor'})
+    }
+}
+
+export async function login(req: Request, res: Response) {
+    try {
+        const data = loginSchema.parse(req.body)
+
+        const user = await prisma.user.findFirst({ where: { email: data.email } })
+        if(!user){
+            return res.status(401).json({ error: 'Credenciais inválidas'})
+        }
+
+        const senhaValida = await bcypt.compare(data.password, user.password)
+        if(!senhaValida){
+            return res.status(401).json({ error: 'Credenciais inválidas'})
+        }
+
+        const token = jwt.sign({
+            userId: user.id,
+            role: user.role
+        }, getJWTSecret(), {
+            expiresIn: '7d',
+        })
+
+        return res.json({
+            message: 'Login realizado com sucesso',
+            token,
+            user: { id: user.id, name: user.name, email: user.email, role: user.role}
+        })
+
+    } catch (error: any) {
+        if (error.errors){
+            return res.status(400).json({ error: error.errors})
+        }
+        return res.status(500).json({ erro: 'Erro interno no servidor'})
+    }
+}
+
+export async function getMe(req: Request, res: Response) {
+    try {
+        const userId = (req as any).user.userId
+
+        const user = await prisma.user.findUnique({
+            where: { id: userId},
+            select: { id: true, name: true, email: true, role: true, createAt: true}
+        })
+
+        if(!user){
+            return res.status(404).json({ error: 'Usuário não encontrado'})
+        }
+
+        return res.json({ user })
+
+    } catch (error) {
         return res.status(500).json({ error: 'Erro interno no servidor'})
     }
 }
