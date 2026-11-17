@@ -7,13 +7,13 @@ jspm_packages/
 .env.local
 .env.*.local
 
-# Banco de dados SQLite local 
+# Banco de dados SQLite local (se usar)
 *.db
 *.sqlite
 
-# prisma
+# Prisma: Ignora apenas a pasta gerada automaticamente, mantendo o schema e migrations versionados!
+src/generated/
 generated/
-*.prisma
 
 # Logs de execução
 npm-debug.log*
