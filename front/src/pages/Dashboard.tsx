@@ -2,10 +2,32 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { api } from "../services/api"
 
+interface Ticket {
+    id: string
+    title: string
+    description: string
+    status: string
+    createdAt: string
+}
+
 function Dashboard(){
     const [user, setUser] = useState<{ name: string; email: string} | null>(null)
+    const [tickets, setTickets] = useState<Ticket[]>([])
+    const [title, setTitle] = useState('')
+    const [description, setDescription] = useState('')
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
+
+    const fetchTickets = async () => {
+        try {
+            const response = await api.get('/tickets')
+            setTickets(response.data)
+        } catch (error) {
+            console.error('Erro ao buscar chamados', error)
+        } finally {
+            setLoading(false)
+        }
+    }
 
     useEffect(() => {
         const token = localStorage.getItem('token')
@@ -29,8 +51,23 @@ function Dashboard(){
 
 
         loadUserData()
+        fetchTickets()
 
     }, [navigate])
+
+
+    const handleCreateTicket = async (e: React.SyntheticEvent<HTMLFormElement>) => {
+        e.preventDefault()
+
+        try {
+            await api.post('/tickets', {title, description})
+            setTitle('')
+            setDescription('')
+            fetchTickets()
+        } catch (error) {
+            alert('Erro ao criar o chamado')
+        }
+    }
 
     // deslogar né?
     const handleLogout = () => {
@@ -55,6 +92,47 @@ function Dashboard(){
                 </h1>
             </div>
 
+            <div className="space-y-6">
+                <form onSubmit={handleCreateTicket}>
+                    <h2>Abrir novo chamado</h2>
+                    <input
+                        type="text"
+                        placeholder="titulo do problema"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        required
+                    />
+                    <textarea
+                        placeholder="Descreva o problema..."
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    />
+                    <button type="submit">
+                        Criar chamado
+                    </button>
+                </form>
+            </div>
+
+            <div className="space-y-4">
+                <h2>Seus chamados</h2>
+                {loading ? (
+                    <p>Carregando chamados...</p>
+                ) : tickets.length === 0 ? (
+                    <p> Nenhum chamado encontrado</p>
+                ) : (
+                    tickets.map((t) => (
+                        <div key={t.id}>
+                            <div>
+                                <h3>{t.title}</h3>
+                                <span>{t.status}</span>
+                            </div>
+                            <p>{t.description}</p>
+                        </div>
+                    ))
+                )}
+            </div>
+
+            {/* coloca as informações abaixo em um menu  */}
             <div className="space-y-3 bg-slate-950 pg-4 rounded-xl border border-slate-800/60">
                 <p className="text-sm text-slate-400">Logado como:</p>
                 {user && (

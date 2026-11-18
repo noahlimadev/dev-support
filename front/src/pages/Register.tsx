@@ -27,7 +27,7 @@ function Register(){
         try {
             const data = await apiRequest('/auth/register', 'POST', { name, email, password})
             localStorage.setItem('token', data.token)
-            navigate('/dashboard')
+            navigate('/login')
         } catch (error: any) {
             setError(error.message)
         } finally {
