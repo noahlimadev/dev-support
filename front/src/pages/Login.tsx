@@ -29,9 +29,9 @@ function Login(){
     }
 
     return (
-        <div className="min-h-screen bg-slate 950 text-slate-100 flex items-center justify-center p-4">
-            <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full max-w-md shadow-2xl">
-                <div className="text-center mb-80">
+        <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+            <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-md shadow-2xl">
+                <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold tracking-tight text-white">
                         Bem-vindo de volta
                     </h2>

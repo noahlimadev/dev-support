@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { Button } from "../components/Button"
 import { api } from "../services/api"
 
 interface Ticket {
@@ -85,70 +86,79 @@ function Dashboard(){
 
     return(
 
-        <div className="min-h-screen big-slate-950 text-slate-100 flex items-center justify-center p4">
-            <div className="bg-slate-900 border border-slate-800 p-8 rodunded-2xl w-full max-w-md shadow 2xl space-y-6">
-                <h1 className="text-xl font-bold text-indigo-400">
-                    Painel de controle
-                </h1>
-            </div>
+        <div className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
+            <div className="max-w-4xl mx-auto space-y-4 space-y-3">
+                
+                <div className="space-y-3 bg-slate-950 p-6 rounded-xl border border-slate-800/60">
+                    <nav>
+                        <p className="text-xl text-indigo-400">Logado como:</p>
+                            {user && (
+                                <div className="mt-4 p-4 bg-slate-900 rounded shadow">
+                                    <p><strong>Logado como:</strong> {user.name}</p>
+                                    <p><strong>Email</strong> {user.email}</p>
+                                </div>
+                            )}
+                    </nav>
+                </div>
+                
 
-            <div className="space-y-6">
-                <form onSubmit={handleCreateTicket}>
-                    <h2>Abrir novo chamado</h2>
-                    <input
-                        type="text"
-                        placeholder="titulo do problema"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                        required
-                    />
-                    <textarea
-                        placeholder="Descreva o problema..."
-                        value={description}
-                        onChange={(e) => setDescription(e.target.value)}
-                    />
-                    <button type="submit">
-                        Criar chamado
-                    </button>
-                </form>
-            </div>
+                <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-fullshadow 2xl space-y-6">
+                    <h1 className="text-xl font-bold text-indigo-400">
+                        Painel de controle
+                    </h1>
+                </div>
 
-            <div className="space-y-4">
-                <h2>Seus chamados</h2>
-                {loading ? (
-                    <p>Carregando chamados...</p>
-                ) : tickets.length === 0 ? (
-                    <p> Nenhum chamado encontrado</p>
-                ) : (
-                    tickets.map((t) => (
-                        <div key={t.id}>
-                            <div>
-                                <h3>{t.title}</h3>
-                                <span>{t.status}</span>
+                <div className="space-y-6">
+                    <form
+                        onSubmit={handleCreateTicket}
+                        className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-4"
+                    >
+                        <h2 className="text-lg font-bold text-indigo-400">Abrir novo chamado</h2>
+                        <input
+                            type="text"
+                            placeholder="Titulo do problema"
+                            value={title}
+                            onChange={(e) => setTitle(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
+                            required
+                        />
+                        <textarea
+                            placeholder="Descreva o problema..."
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
+                            required
+                        />
+                        <Button type="submit">
+                            Criar chamado
+                        </Button>
+                    </form>
+                </div>
+
+                <div className="space-y-4">
+                    <h2 className="text-lg font-bold text-slate-200">Seus chamados</h2>
+                    {loading ? (
+                        <p className="text-slate-400">Carregando chamados...</p>
+                    ) : tickets.length === 0 ? (
+                        <p className="text-slate-500"> Nenhum chamado encontrado</p>
+                    ) : (
+                        tickets.map((t) => (
+                            <div key={t.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
+                                <div className="flex justify-between items-center">
+                                    <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
+                                    <span className="text-xs px-2 py-1 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded-full">{t.status}</span>
+                                    <p className="text-sm text-slate-400">Descrição: {t.description}</p>
+                                </div>
                             </div>
-                            <p>{t.description}</p>
-                        </div>
-                    ))
-                )}
+                        ))
+                    )}
+                </div>
+
+                <Button
+                    onClick={handleLogout}>
+                        Sair da conta
+                </Button>
             </div>
-
-            {/* coloca as informações abaixo em um menu  */}
-            <div className="space-y-3 bg-slate-950 pg-4 rounded-xl border border-slate-800/60">
-                <p className="text-sm text-slate-400">Logado como:</p>
-                {user && (
-                    <div className="mt-4 p-4 bg-white rounded shadow">
-                        <p><strong>Logado como:</strong> {user.name}</p>
-                        <p><strong>Email</strong> {user.email}</p>
-                    </div>
-                )}
-            </div>
-
-            <button
-                onClick={handleLogout}
-                className="w-full bg-red-600/10 hover:bg-red-600/20 text-red-400 border border-red-500/20 font-medium py-2.5 rounded-xl transition-all duration-200 cursor-pointer">
-                    Sair da conta
-            </button>
-
         </div>
 
     )
