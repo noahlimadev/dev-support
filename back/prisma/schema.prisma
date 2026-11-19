@@ -30,8 +30,9 @@ model Ticket {
   title       String
   description String
   status      String   @default("OPEN") // OPEN, IN_PROGRESS, CLOSED
+  priority    String   @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
   userId      String
-  user        User     @relation(fields: [userId], references: [id])
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt   DateTime @default(now())
   updateAt    DateTime @updatedAt
 }

@@ -16,7 +16,7 @@ api.interceptors.request.use((config) => {
     return config
 })
 
-export async function apiRequest(endpoint: string, method: 'GET' | 'POST' | 'PUT' | 'DELETE', data?: any, token?: string){
+export async function apiRequest(endpoint: string, method: 'GET' | 'POST' | 'PATCH' |  'PUT' | 'DELETE', data?: any, token?: string){
 
     try {
         const response = await api({

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { apiRequest } from "../services/api";
-import { Input } from "../components/Input";
-import { Button } from "../components/Button";
+import { apiRequest } from "../../services/api";
+import { Input } from "../../components/Input";
+import { Button } from "../../components/Button";
 
 function Register(){
     const [name, setName] = useState('')

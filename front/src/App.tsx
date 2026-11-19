@@ -1,19 +1,33 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-
-// estilizar melhor
+import Register from "./pages/client/Register";
+import Home from "./pages/client/Home";
+import Dashboard from "./pages/admin/Dashboard";
+import {AdminRoute} from './components/AdminRoute'
+import { PublicRoute } from "./components/PublicRoute";
 
 function App(){
+
 
     return(
         <BrowserRouter>
             <Routes>
-                <Route path="/login" element={<Login/>}/ >
-                <Route path="/register" element={<Register/>}/ >
-                <Route path="/dashboard" element={<Dashboard/>}/ >
-                <Route path="*" element={<Navigate to="/login" replace />} />
+                {/* Rotas públicas */}
+                <Route element={<PublicRoute />}>
+                    <Route path="/" element={<Navigate to="/login" replace />} />
+                    <Route path="/login" element={<Login/>}/ >
+                    <Route path="/register" element={<Register/>}/ >          
+                </Route>                 
+
+                {/* Rota cliente */}
+                <Route path="/home" element={<Home/>}/ >
+
+                {/* Rota protegida admin */}
+                <Route element={<AdminRoute />}>
+                    <Route path="/admin/dashboard" element={<Dashboard />}/>
+                </Route>
+
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes> 
         </BrowserRouter>
     )

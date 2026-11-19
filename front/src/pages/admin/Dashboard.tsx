@@ -1,21 +1,20 @@
-import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
-import { Button } from "../components/Button"
-import { api } from "../services/api"
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "../../components/Button";
+import { api } from "../../services/api";
 
 interface Ticket {
     id: string
     title: string
     description: string
     status: string
+    priority: string
     createdAt: string
 }
 
-function Dashboard(){
+function Dashboard() {
     const [user, setUser] = useState<{ name: string; email: string} | null>(null)
     const [tickets, setTickets] = useState<Ticket[]>([])
-    const [title, setTitle] = useState('')
-    const [description, setDescription] = useState('')
     const [loading, setLoading] = useState(true)
     const navigate = useNavigate()
 
@@ -56,20 +55,6 @@ function Dashboard(){
 
     }, [navigate])
 
-
-    const handleCreateTicket = async (e: React.SyntheticEvent<HTMLFormElement>) => {
-        e.preventDefault()
-
-        try {
-            await api.post('/tickets', {title, description})
-            setTitle('')
-            setDescription('')
-            fetchTickets()
-        } catch (error) {
-            alert('Erro ao criar o chamado')
-        }
-    }
-
     // deslogar né?
     const handleLogout = () => {
         localStorage.removeItem('token')
@@ -104,35 +89,8 @@ function Dashboard(){
 
                 <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-fullshadow 2xl space-y-6">
                     <h1 className="text-xl font-bold text-indigo-400">
-                        Painel de controle
+                        Painel de controle - admin
                     </h1>
-                </div>
-
-                <div className="space-y-6">
-                    <form
-                        onSubmit={handleCreateTicket}
-                        className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-4"
-                    >
-                        <h2 className="text-lg font-bold text-indigo-400">Abrir novo chamado</h2>
-                        <input
-                            type="text"
-                            placeholder="Titulo do problema"
-                            value={title}
-                            onChange={(e) => setTitle(e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
-                            required
-                        />
-                        <textarea
-                            placeholder="Descreva o problema..."
-                            value={description}
-                            onChange={(e) => setDescription(e.target.value)}
-                            className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
-                            required
-                        />
-                        <Button type="submit">
-                            Criar chamado
-                        </Button>
-                    </form>
                 </div>
 
                 <div className="space-y-4">
@@ -146,8 +104,45 @@ function Dashboard(){
                             <div key={t.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
                                 <div className="flex justify-between items-center">
                                     <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
-                                    <span className="text-xs px-2 py-1 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded-full">{t.status}</span>
                                     <p className="text-sm text-slate-400">Descrição: {t.description}</p>
+                                    <div className="flex gap-2">
+                                        <select 
+                                            value={t.status}
+                                            onChange={async (e) => {
+                                                const newStatus = e.target.value;
+                                                try {
+                                                    await api.patch(`/tickets/${t.id}`, { status: newStatus });
+                                                    fetchTickets(); // Recarrega a lista
+                                                } catch (err) {
+                                                    alert('Erro ao atualizar status');
+                                                }
+                                            }}
+                                            className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
+                                        >
+                                            <option value="OPEN">OPEN</option>
+                                            <option value="IN_PROGRESS">IN_PROGRESS</option>
+                                            <option value="CLOSED">CLOSED</option>
+                                        </select>
+
+                                        <select 
+                                            value={t.priority}
+                                            onChange={async (e) => {
+                                                const newPriority = e.target.value;
+                                                try {
+                                                    await api.patch(`/tickets/${t.id}`, { priority: newPriority });
+                                                    fetchTickets(); // Recarrega a lista
+                                                } catch (err) {
+                                                    alert('Erro ao atualizar prioridade');
+                                                }
+                                            }}
+                                            className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
+                                        >
+                                            <option value="LOW">LOW</option>
+                                            <option value="MEDIUM">MEDIUM</option>
+                                            <option value="HIGH">HIGH</option>
+                                            <option value="URGENT">URGENT</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
                         ))
@@ -160,9 +155,8 @@ function Dashboard(){
                 </Button>
             </div>
         </div>
-
     )
-
 }
+
 
 export default Dashboard

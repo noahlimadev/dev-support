@@ -20,7 +20,17 @@ function Login(){
         try {
             const data = await apiRequest('/auth/login', 'POST', { email, password})
             localStorage.setItem('token', data.token)
-            navigate('/dashboard')
+
+            // redirecionar os roles para os devidos paths
+            if (data.user.role === 'CLIENT') {
+                navigate('/home')
+            } 
+            
+            if(data.user.role === 'ADMIN'){
+                navigate('/admin/dashboard')
+            } 
+        
+
         } catch (error:any) {
             setError(error.message)
         } finally {

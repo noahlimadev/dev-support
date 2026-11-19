@@ -46,3 +46,31 @@ export async function listTickets(req: Request, res: Response) {
         return res.status(500).json({ error: 'Erro ao listar os chamados'})
     }
 }
+
+// Atualizando chamados
+export async function updateTicket(req: Request, res: Response) {
+    try {
+        const { id } = req.params
+        const ticketId = Array.isArray(id) ? id[0] : id
+        const { status, priority} = req.body
+
+        // transformar o comando abaixo em uma função de proteção
+        const userRole = (req as any).user.role
+        if(userRole !== 'ADMIN'){
+            return res.status(403).json({ error: 'Acesso negado'})
+        }
+
+        const updatedTicket = await prisma.ticket.update({
+            where: { id: ticketId },
+            data: {
+                ...(status && {status}),
+                ...(priority && {priority}),
+            },
+        })
+
+        return res.json(updatedTicket)
+
+    } catch (error) {
+        
+    }
+}
