@@ -6,6 +6,10 @@ import Dashboard from "./pages/admin/Dashboard";
 import {AdminRoute} from './components/AdminRoute'
 import { PublicRoute } from "./components/PublicRoute";
 
+// quando a descrição for muito grande do chamado, colocar em um limite de "ler mais"
+// colocar o nome do usuario e email em cada chamado
+// o site deve ter linguagem pt e en
+
 function App(){
 
 

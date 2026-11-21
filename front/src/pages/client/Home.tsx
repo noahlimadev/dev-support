@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "../../components/Button"
 import { api } from "../../services/api"
+import { socket } from "../../sockets/socket"
+import { TicketDescription } from "../../components/TicketDescription"
 
 // colocar isso num componente
 interface Ticket {
@@ -51,9 +53,26 @@ function Home(){
             }
         }
 
+        const handleTicketUpdated = (updatedTicket: Ticket) => {
+            // console.log('Recebeu ticket: updated no front', updatedTicket)
+            setTickets((prevTickets) => 
+                prevTickets.map((ticket) =>
+                    ticket.id === updatedTicket.id ? {...ticket, ...updatedTicket} : ticket
+                )
+            )
+        }
+
 
         loadUserData()
         fetchTickets()
+
+
+        socket.on('ticket:updated', handleTicketUpdated)
+
+        return () => {
+            socket.off('ticket:updated', handleTicketUpdated)
+        }
+
 
     }, [navigate])
 
@@ -62,10 +81,16 @@ function Home(){
         e.preventDefault()
 
         try {
-            await api.post('/tickets', {title, description})
+            const response = await api.post('/tickets', {title, description})
             setTitle('')
             setDescription('')
-            fetchTickets()
+
+            if (response.data?.id) {
+                setTickets((prev) => [response.data, ...prev])
+            } else {
+                await fetchTickets()
+            }
+            
         } catch (error) {
             alert('Erro ao criar o chamado')
         }
@@ -104,7 +129,7 @@ function Home(){
                 </div>
                 
 
-                <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-fullshadow 2xl space-y-6">
+                <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full shadow-2xl space-y-6">
                     <h1 className="text-xl font-bold text-indigo-400">
                         Painel de tickets - usuário
                     </h1>
@@ -149,8 +174,8 @@ function Home(){
                                 <div className="flex justify-between items-center">
                                     <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
                                     <span className="text-xs px-2 py-1 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded-full">{t.status}</span>
-                                    <p className="text-sm text-slate-400">Descrição: {t.description}</p>
                                 </div>
+                                <TicketDescription text={t.description} limit={140} />
                             </div>
                         ))
                     )}

@@ -1,10 +1,12 @@
 import 'dotenv/config'
 import express from 'express'
+import http from 'http'
 import cors from 'cors'
 import authRoutes from './routes/authRoutes.js'
 import { prisma } from './lib/prisma.js'
 import tickerRoutes from './routes/ticketRoutes.js'
 import bcrypt from 'bcrypt'
+import { Server } from 'socket.io'
 
 const app = express()
 app.use(cors())
@@ -13,7 +15,25 @@ app.use(express.json())
 app.use('/api/auth', authRoutes)
 app.use('/api/tickets', tickerRoutes)
 
-const PORT = process.env.PORT
+
+const httpServer = http.createServer(app)
+
+export const io =  new Server(httpServer, {
+    cors: {
+        origin: '*', // mudar para o IP do front, em produção
+        methods: ['GET','POST','PATCH'],
+    },
+})
+
+// Pode descomentar caso queira ver os logs
+// io.on('connection', (socket) => {
+//     console.log(`Cliente conectado no socket: ${socket.id}`)
+
+//     socket.on('disconnect', () => {
+//         console.log(`Cliente desconectado: ${socket.id}`)
+//     })
+
+// })
 
 async function createDefaultAdmin() {
     try {
@@ -52,6 +72,8 @@ async function createDefaultAdmin() {
 
 createDefaultAdmin()
 
-app.listen(PORT, () => {
-    console.log(`Servidor rodando em http://localhost:${PORT}`)
+const PORT = process.env.PORT
+
+httpServer.listen(PORT, () => {
+    console.log(`Servidor rodando na porta ${PORT}`)
 })

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/Button";
+import { TicketDescription } from "../../components/TicketDescription";
 import { api } from "../../services/api";
 
 interface Ticket {
@@ -26,6 +27,25 @@ function Dashboard() {
             console.error('Erro ao buscar chamados', error)
         } finally {
             setLoading(false)
+        }
+    }
+
+    const handleUpdateTicket = async (
+        ticketId: string,
+        updates: { status?: string; priority?: string}
+    ) => {
+        try {
+            const response = await api.patch(`/tickets/${ticketId}`, updates)
+            const updatedTicket = response.data
+
+            setTickets((prevTickets) => 
+                prevTickets.map((ticket) => 
+                    ticket.id === ticketId ? { ...ticket, ...updatedTicket} : ticket
+        )
+    )
+
+        } catch (error) {
+            alert('Erro ao atualizar o chamado')        
         }
     }
 
@@ -102,49 +122,38 @@ function Dashboard() {
                     ) : (
                         tickets.map((t) => (
                             <div key={t.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
-                                <div className="flex justify-between items-center">
-                                    <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
-                                    <p className="text-sm text-slate-400">Descrição: {t.description}</p>
-                                    <div className="flex gap-2">
-                                        <select 
-                                            value={t.status}
-                                            onChange={async (e) => {
-                                                const newStatus = e.target.value;
-                                                try {
-                                                    await api.patch(`/tickets/${t.id}`, { status: newStatus });
-                                                    fetchTickets(); // Recarrega a lista
-                                                } catch (err) {
-                                                    alert('Erro ao atualizar status');
-                                                }
-                                            }}
-                                            className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
-                                        >
-                                            <option value="OPEN">OPEN</option>
-                                            <option value="IN_PROGRESS">IN_PROGRESS</option>
-                                            <option value="CLOSED">CLOSED</option>
-                                        </select>
+                                    <div className="flex justify-between items-center gap-2">
+                                        <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
 
-                                        <select 
-                                            value={t.priority}
-                                            onChange={async (e) => {
-                                                const newPriority = e.target.value;
-                                                try {
-                                                    await api.patch(`/tickets/${t.id}`, { priority: newPriority });
-                                                    fetchTickets(); // Recarrega a lista
-                                                } catch (err) {
-                                                    alert('Erro ao atualizar prioridade');
-                                                }
-                                            }}
-                                            className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
-                                        >
-                                            <option value="LOW">LOW</option>
-                                            <option value="MEDIUM">MEDIUM</option>
-                                            <option value="HIGH">HIGH</option>
-                                            <option value="URGENT">URGENT</option>
-                                        </select>
+
+                                        <div className="flex items-center gap-2 shrink-0">
+                                            <select 
+                                                value={t.status}
+                                                onChange={(e) => handleUpdateTicket(t.id, { status: e.target.value})}
+                                                className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
+                                            >
+                                                <option value="OPEN">ABERTO</option>
+                                                <option value="IN_PROGRESS">EM ANDAMENTO</option>
+                                                <option value="CLOSED">FECHADO</option>
+                                            </select>
+
+                                            <select 
+                                                value={t.priority}
+                                                onChange={(e) => handleUpdateTicket(t.id, { priority: e.target.value})}
+                                                className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
+                                            >
+                                                <option value="LOW">BAIXO</option>
+                                                <option value="MEDIUM">MÉDIO</option>
+                                                <option value="HIGH">ALTO</option>
+                                                <option value="URGENT">URGENTE</option>
+                                            </select>
+                                        </div>
                                     </div>
+
+                                    <TicketDescription text={t.description} limit={140} />
+
+
                                 </div>
-                            </div>
                         ))
                     )}
                 </div>

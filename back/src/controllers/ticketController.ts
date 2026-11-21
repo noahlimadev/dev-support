@@ -1,5 +1,7 @@
 import { Request, Response } from 'express';
 import { prisma } from '../lib/prisma.js'
+import { io } from '../server.js'
+import { error } from 'node:console';
 
 // criando chamado
 export async function createTicket(req: Request, res: Response) {
@@ -54,8 +56,12 @@ export async function updateTicket(req: Request, res: Response) {
         const ticketId = Array.isArray(id) ? id[0] : id
         const { status, priority} = req.body
 
+        if(!ticketId) {
+            return res.status(400).json({error: 'Esse id do chamado é obrigatório'})
+        }
+
         // transformar o comando abaixo em uma função de proteção
-        const userRole = (req as any).user.role
+        const userRole = (req as any).user?.role
         if(userRole !== 'ADMIN'){
             return res.status(403).json({ error: 'Acesso negado'})
         }
@@ -68,9 +74,13 @@ export async function updateTicket(req: Request, res: Response) {
             },
         })
 
+        // console.log('Emititindo ticket:updated', updatedTicket.id, updatedTicket.status)
+        io.emit('ticket:updated', updatedTicket)
+
         return res.json(updatedTicket)
 
     } catch (error) {
-        
+        console.error('Erro ao atualizar ticket:', error);
+        return res.status(500).json({error: 'Erro ao atualizar o chamado'})
     }
 }
