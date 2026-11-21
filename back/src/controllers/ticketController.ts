@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import { prisma } from '../lib/prisma.js'
 import { io } from '../server.js'
-import { error } from 'node:console';
 
 // criando chamado
 export async function createTicket(req: Request, res: Response) {
@@ -19,6 +18,14 @@ export async function createTicket(req: Request, res: Response) {
                 title,
                 description,
                 userId
+            },
+            include: {
+                user: {
+                    select: {
+                        name: true,
+                        email: true
+                    }
+                }
             }
         })
 
@@ -39,7 +46,15 @@ export async function listTickets(req: Request, res: Response) {
 
         const tickets = await prisma.ticket.findMany({
             where: whereCondition,
-            orderBy: { createdAt: 'desc'}
+            orderBy: { createdAt: 'desc'},
+            include: {
+                user: {
+                    select: {
+                        name: true,
+                        email: true
+                    }
+                }
+            }
         })
 
         return res.json(tickets)

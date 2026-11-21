@@ -11,6 +11,10 @@ interface Ticket {
     status: string
     priority: string
     createdAt: string
+    user?: {
+        name: string,
+        email: string
+    }
 }
 
 function Dashboard() {
@@ -152,6 +156,15 @@ function Dashboard() {
 
                                     <TicketDescription text={t.description} limit={140} />
 
+                                    {t.user && (
+                                        <div className="pt-2 border-t border-slate-800/70 text-xs text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
+                                            <span>
+                                                <strong className="text-slate-300 font-medium">Aberto por:</strong> {t.user.name}
+                                            </span>
+                                            <span className="text-slate-500">*</span>
+                                            <span>{t.user.email}</span>
+                                        </div>
+                                    )}
 
                                 </div>
                         ))
