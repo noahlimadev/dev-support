@@ -4,6 +4,7 @@ import { Button } from "../../components/Button"
 import { api } from "../../services/api"
 import { socket } from "../../sockets/socket"
 import { TicketDescription } from "../../components/TicketDescription"
+import { useLanguage } from "../../contexts/LanguageContext"
 
 // colocar isso num componente
 interface Ticket {
@@ -15,6 +16,8 @@ interface Ticket {
 }
 
 function Home(){
+
+    const { t } = useLanguage()
     const [user, setUser] = useState<{ name: string; email: string} | null>(null)
     const [tickets, setTickets] = useState<Ticket[]>([])
     const [title, setTitle] = useState('')
@@ -106,7 +109,7 @@ function Home(){
     if(loading) {
         return (
             <div className="min-h-screen bg-slate-950 text-slate-400 flex items-center justify-center">
-                Carregando
+                {t('Loading')}
             </div>
         )
     }
@@ -118,10 +121,10 @@ function Home(){
                 
                 <div className="space-y-3 bg-slate-950 p-6 rounded-xl border border-slate-800/60">
                     <nav>
-                        <p className="text-xl text-indigo-400">Logado como:</p>
+                        <p className="text-xl text-indigo-400">{t('LoggedAs')}</p>
                             {user && (
                                 <div className="mt-4 p-4 bg-slate-900 rounded shadow">
-                                    <p><strong>Logado como:</strong> {user.name}</p>
+                                    <p><strong>{t('LoggedAs')}</strong> {user.name}</p>
                                     <p><strong>Email</strong> {user.email}</p>
                                 </div>
                             )}
@@ -131,7 +134,7 @@ function Home(){
 
                 <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full shadow-2xl space-y-6">
                     <h1 className="text-xl font-bold text-indigo-400">
-                        Painel de tickets - usuário
+                        {t('TitleTickets')}
                     </h1>
                 </div>
 
@@ -140,42 +143,42 @@ function Home(){
                         onSubmit={handleCreateTicket}
                         className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-4"
                     >
-                        <h2 className="text-lg font-bold text-indigo-400">Abrir novo chamado</h2>
+                        <h2 className="text-lg font-bold text-indigo-400">{t('NewCall')}</h2>
                         <input
                             type="text"
-                            placeholder="Titulo do problema"
+                            placeholder={t('TitleProblemPlaceholder')}
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
                             className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
                             required
                         />
                         <textarea
-                            placeholder="Descreva o problema..."
+                            placeholder={t('TitleProblemPlaceholder')}
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
                             className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
                             required
                         />
                         <Button type="submit">
-                            Criar chamado
+                            {t('CreateCAll')}
                         </Button>
                     </form>
                 </div>
 
                 <div className="space-y-4">
-                    <h2 className="text-lg font-bold text-slate-200">Seus chamados</h2>
+                    <h2 className="text-lg font-bold text-slate-200">{t('YourCalls')}</h2>
                     {loading ? (
-                        <p className="text-slate-400">Carregando chamados...</p>
+                        <p className="text-slate-400">{t('LoadingCalls')}</p>
                     ) : tickets.length === 0 ? (
-                        <p className="text-slate-500"> Nenhum chamado encontrado</p>
+                        <p className="text-slate-500">{t('NoCallFound')}</p>
                     ) : (
-                        tickets.map((t) => (
-                            <div key={t.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
+                        tickets.map((ticket) => (
+                            <div key={ticket.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
                                 <div className="flex justify-between items-center">
-                                    <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
-                                    <span className="text-xs px-2 py-1 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded-full">{t.status}</span>
+                                    <h3 className="font-semibold text-sm text-slate-400"> {t('MapChamado')} {ticket.title}</h3>
+                                    <span className="text-xs px-2 py-1 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded-full">{ticket.status}</span>
                                 </div>
-                                <TicketDescription text={t.description} limit={140} />
+                                <TicketDescription text={ticket.description} limit={140} />
                             </div>
                         ))
                     )}
@@ -183,7 +186,7 @@ function Home(){
 
                 <Button
                     onClick={handleLogout}>
-                        Sair da conta
+                        {t('ButtonOut')}
                 </Button>
             </div>
         </div>

@@ -5,33 +5,37 @@ import Home from "./pages/client/Home";
 import Dashboard from "./pages/admin/Dashboard";
 import {AdminRoute} from './components/AdminRoute'
 import { PublicRoute } from "./components/PublicRoute";
+import { LanguageProvider } from "./contexts/LanguageContext";
 
-// o site deve ter linguagem pt e en
+// Alterar os idiomas nos erros também
 
 function App(){
 
 
     return(
-        <BrowserRouter>
-            <Routes>
-                {/* Rotas públicas */}
-                <Route element={<PublicRoute />}>
-                    <Route path="/" element={<Navigate to="/login" replace />} />
-                    <Route path="/login" element={<Login/>}/ >
-                    <Route path="/register" element={<Register/>}/ >          
-                </Route>                 
+        <LanguageProvider>
+               <BrowserRouter>
+                <Routes>
+                    {/* Rotas públicas */}
+                    <Route element={<PublicRoute />}>
+                        <Route path="/" element={<Navigate to="/login" replace />} />
+                        <Route path="/login" element={<Login/>}/ >
+                        <Route path="/register" element={<Register/>}/ >          
+                    </Route>                 
 
-                {/* Rota cliente */}
-                <Route path="/home" element={<Home/>}/ >
+                    {/* Rota cliente */}
+                    <Route path="/home" element={<Home/>}/ >
 
-                {/* Rota protegida admin */}
-                <Route element={<AdminRoute />}>
-                    <Route path="/admin/dashboard" element={<Dashboard />}/>
-                </Route>
+                    {/* Rota protegida admin */}
+                    <Route element={<AdminRoute />}>
+                        <Route path="/admin/dashboard" element={<Dashboard />}/>
+                    </Route>
 
-                <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes> 
-        </BrowserRouter>
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes> 
+            </BrowserRouter>         
+        </LanguageProvider>
+
     )
 }
 

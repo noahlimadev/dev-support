@@ -3,8 +3,11 @@ import { useNavigate, Link } from "react-router-dom";
 import { apiRequest } from "../../services/api";
 import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 function Register(){
+
+    const { t } = useLanguage()
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -40,10 +43,10 @@ function Register(){
             <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full max-w-md shadow-2xl">
                 <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold tracking-tight text-white">
-                        Crie sua conta
+                        {t('registerTitle')}
                     </h2>
                     <p className="text-sm text-slate-400 mt-1">
-                        Preencha os dados abaixo para criar começar
+                        {t('registerSubtitle')}
                     </p>
                 </div>
 
@@ -55,47 +58,47 @@ function Register(){
 
                 <form onSubmit={handleRegister} className="space-y-4">
                     <Input
-                        label="Nome completo"
+                        label={t('nomeLabel')}
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Seu nome"
+                        placeholder={t('nomePlaceholder')}
                     />
 
                     <Input
-                        label="E-mail"
+                        label={t('emailLabel')}
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="seu@email.com"
+                        placeholder={t('emailPlaceholder')}
                     />
 
                     <Input 
-                        label="Senha"
+                        label={t('passwordLabel')}
                         type="password"
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="senha"
+                        placeholder={t('passwordPlaceholder')}
                     />
 
                     <Input
-                        label="Confirmar Senha"
+                        label={t('confirmaSenha')}
                         type="password"
                         required
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="confirmar a senha"
+                        placeholder={t('confirmaSenha')}
                     />
 
-                    <Button loading={loading}>Cadastrar</Button>
+                    <Button loading={loading}>{t('submitCadastro')}</Button>
                 </form>
 
                 <div className="text-center mt-6">
                     <Link to="/login" className="text-sm text-slate-400 hover:text-indigo-400 transition-colors">
-                        Já tem uma conta? Faça login
+                        {t('goToLogin')}
                     </Link>
                 </div>
 

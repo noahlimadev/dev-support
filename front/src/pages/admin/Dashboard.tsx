@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "../../components/Button";
 import { TicketDescription } from "../../components/TicketDescription";
 import { api } from "../../services/api";
+import { useLanguage } from "../../contexts/LanguageContext";
 
 interface Ticket {
     id: string
@@ -18,6 +19,7 @@ interface Ticket {
 }
 
 function Dashboard() {
+    const { t } = useLanguage()
     const [user, setUser] = useState<{ name: string; email: string} | null>(null)
     const [tickets, setTickets] = useState<Ticket[]>([])
     const [loading, setLoading] = useState(true)
@@ -88,7 +90,7 @@ function Dashboard() {
     if(loading) {
         return (
             <div className="min-h-screen bg-slate-950 text-slate-400 flex items-center justify-center">
-                Carregando
+                {t('Loading')}
             </div>
         )
     }
@@ -103,7 +105,7 @@ function Dashboard() {
                         <p className="text-xl text-indigo-400">Logado como:</p>
                             {user && (
                                 <div className="mt-4 p-4 bg-slate-900 rounded shadow">
-                                    <p><strong>Logado como:</strong> {user.name}</p>
+                                    <p><strong>{t('LoggedAs')}</strong> {user.name}</p>
                                     <p><strong>Email</strong> {user.email}</p>
                                 </div>
                             )}
@@ -113,56 +115,56 @@ function Dashboard() {
 
                 <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-fullshadow 2xl space-y-6">
                     <h1 className="text-xl font-bold text-indigo-400">
-                        Painel de controle - admin
+                        {t('TitleAdmin')}
                     </h1>
                 </div>
 
                 <div className="space-y-4">
-                    <h2 className="text-lg font-bold text-slate-200">Seus chamados</h2>
+                    <h2 className="text-lg font-bold text-slate-200">{t('YourCalls')}</h2>
                     {loading ? (
-                        <p className="text-slate-400">Carregando chamados...</p>
+                        <p className="text-slate-400">{t('LoadingCalls')}</p>
                     ) : tickets.length === 0 ? (
-                        <p className="text-slate-500"> Nenhum chamado encontrado</p>
+                        <p className="text-slate-500">{t('NoCallFound')}</p>
                     ) : (
-                        tickets.map((t) => (
-                            <div key={t.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
+                        tickets.map((ticket) => (
+                            <div key={ticket.id} className="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-2">
                                     <div className="flex justify-between items-center gap-2">
-                                        <h3 className="font-semibold text-sm text-slate-400"> Chamado: {t.title}</h3>
+                                        <h3 className="font-semibold text-sm text-slate-400"> Chamado: {ticket.title}</h3>
 
 
                                         <div className="flex items-center gap-2 shrink-0">
                                             <select 
-                                                value={t.status}
-                                                onChange={(e) => handleUpdateTicket(t.id, { status: e.target.value})}
+                                                value={ticket.status}
+                                                onChange={(e) => handleUpdateTicket(ticket.id, { status: e.target.value})}
                                                 className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
                                             >
-                                                <option value="OPEN">ABERTO</option>
-                                                <option value="IN_PROGRESS">EM ANDAMENTO</option>
-                                                <option value="CLOSED">FECHADO</option>
+                                                <option value="OPEN">{t('optionOpen')}</option>
+                                                <option value="IN_PROGRESS">{t('optionProgress')}</option>
+                                                <option value="CLOSED">{t('optionClosed')}</option>
                                             </select>
 
                                             <select 
-                                                value={t.priority}
-                                                onChange={(e) => handleUpdateTicket(t.id, { priority: e.target.value})}
+                                                value={ticket.priority}
+                                                onChange={(e) => handleUpdateTicket(ticket.id, { priority: e.target.value})}
                                                 className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
                                             >
-                                                <option value="LOW">BAIXO</option>
-                                                <option value="MEDIUM">MÉDIO</option>
-                                                <option value="HIGH">ALTO</option>
-                                                <option value="URGENT">URGENTE</option>
+                                                <option value="LOW">{t('optionLow')}</option>
+                                                <option value="MEDIUM">{t('optionMedium')}</option>
+                                                <option value="HIGH">{t('optionHigh')}</option>
+                                                <option value="URGENT">{t('optionUrgent')}</option>
                                             </select>
                                         </div>
                                     </div>
 
-                                    <TicketDescription text={t.description} limit={140} />
+                                    <TicketDescription text={ticket.description} limit={140} />
 
-                                    {t.user && (
+                                    {ticket.user && (
                                         <div className="pt-2 border-t border-slate-800/70 text-xs text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
                                             <span>
-                                                <strong className="text-slate-300 font-medium">Aberto por:</strong> {t.user.name}
+                                                <strong className="text-slate-300 font-medium">{t('openCall')}</strong> {ticket.user.name}
                                             </span>
                                             <span className="text-slate-500">*</span>
-                                            <span>{t.user.email}</span>
+                                            <span>{ticket.user.email}</span>
                                         </div>
                                     )}
 
@@ -173,7 +175,7 @@ function Dashboard() {
 
                 <Button
                     onClick={handleLogout}>
-                        Sair da conta
+                        {t('ButtonOut')}
                 </Button>
             </div>
         </div>

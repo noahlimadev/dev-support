@@ -3,9 +3,11 @@ import { useNavigate, Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import { Input } from '../components/Input'
 import { Button } from "../components/Button";
+import { useLanguage } from "../contexts/LanguageContext";
 
 function Login(){
 
+    const { t } = useLanguage()
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
@@ -41,12 +43,40 @@ function Login(){
     return (
         <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
             <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-md shadow-2xl">
+
+
+                {/*  Alterar os idiomas manualmente */}
+                {/* <div className="flex justify-end gap-1">
+                    <button
+                        type="button"
+                        onClick={() => setLocale('pt')}
+                        className={`px-2 py-1 text-xs rounded cursor-pointer ${
+                            locale == 'pt'
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-slate-800 text-slate-400 hover:text-slate-200'
+                        }`}
+                    >
+                        {t('switchToPt')}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setLocale('en')}
+                        className={`px-2 py-1 text-cs rounded cursor-pointer ${
+                            locale == 'en'
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-slate-800 text-slate-400 hover: text-slate-200'
+                        }`}
+                    >
+                        {t('switchToEn')}
+                    </button>
+                </div> */}
+
                 <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold tracking-tight text-white">
-                        Bem-vindo de volta
+                        {t('loginTitle')}
                     </h2>
                     <p className="text-sm text-slate-400 mt-1">
-                        Entre para gerenciar seus chamados
+                        {t('loginSubtitle')}
                     </p>
                 </div>
 
@@ -58,29 +88,29 @@ function Login(){
 
                 <form onSubmit={handleLogin} className="space-y-4">
                     <Input
-                        label='E-mail'
+                        label={t('emailLabel')}
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="seu@email.com"
+                        placeholder={t('emailPlaceholder')}
                     />
 
                     <Input
-                        label="Senha"
+                        label={t('passwordLabel')}
                         type="password" 
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        placeholder="senha"
+                        placeholder={t('passwordPlaceholder')}
                     />
 
-                    <Button loading={loading}>Entrar</Button>
+                    <Button loading={loading}>{t('submitButton')}</Button>
                 </form>
 
                 <div className="text-center mt-6">
                     <Link to="/register" className="text-sm text-slate-400 hover:text-indigo-400 transition-colors">
-                        Não tem uma conta? Cadastre-se
+                    {t('goToRegister')}
                     </Link>
                 </div>
 

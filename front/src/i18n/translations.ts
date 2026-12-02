@@ -1,0 +1,108 @@
+export type Locale = 'pt' | 'en'
+
+export const translations = {
+  pt: {
+
+    // geral
+    switchToEn: 'EN',
+    switchToPt: 'PT',
+
+    // login
+    loginTitle: 'Bem-vindo de volta',
+    loginSubtitle: 'Acesse o painel para gerenciar seus chamados.',
+    emailLabel: 'E-mail',
+    emailPlaceholder: 'seu@email.com',
+    passwordLabel: 'Senha',
+    passwordPlaceholder: 'Sua senha',
+    submitButton: 'Entrar',
+    goToRegister: 'Não tem uma conta? Cadastre-se',
+
+    // register
+    registerTitle: 'Crie sua conta',
+    registerSubtitle: 'Preencha os dados abaixo para começar',
+    nomeLabel: 'Nome completo',
+    nomePlaceholder: 'João Silva',
+    confirmaSenha: 'Confirmar senha',
+    submitCadastro: 'Cadastrar',
+    goToLogin: 'Já tem uma conta? Faça login',
+
+    // Home
+    Loading: 'Carregando',
+    LoggedAs: 'Logado como:',
+    TitleTickets: 'Painel de tickets - usuário',
+    NewCall: 'Abrir novo chamado',
+    TitleProblemPlaceholder: 'Título do Problema',
+    DescriptionProblemPlaceholder: 'Descreva o problema..',
+    CreateCAll: 'Criar chamado',
+    YourCalls: 'Seus chamados',
+    LoadingCalls: 'Carregando chamados...',
+    NoCallFound: 'Nenhum chamado encontrado',
+    MapChamado: 'Chamado',
+    ButtonOut: 'Sair da conta',
+
+    // Dashboard
+    TitleAdmin: 'Painel de controle - admin',
+    optionOpen: 'ABERTO',
+    optionProgress: 'EM ANDAMENTO',
+    optionClosed: 'FECHADO',
+    optionLow:'BAIXO',
+    optionMedium:'MÉDIO',
+    optionHigh:'ALTO',
+    optionUrgent:'URGENTE',
+    openCall:'Aberto por:'
+    
+  },
+  en: {
+
+    //geral
+    switchToEn: 'EN',
+    switchToPt: 'PT',
+
+    // login
+    loginTitle: 'Welcome back!',
+    loginSubtitle: 'Access the panel to manage your tickets.',
+    emailLabel: 'Email',
+    emailPlaceholder: 'you@email.com',
+    passwordLabel: 'Password',
+    passwordPlaceholder: 'Your password',
+    submitButton: 'Sign in',
+    goToRegister: 'Doesnt have an account? Sign up',
+
+    // Register
+    registerTitle: 'Create you account',
+    registerSubtitle: 'Fill in the details below to get started',
+    nomeLabel: 'Full name',
+    nomePlaceholder: 'John Doe',
+    confirmaSenha: 'Confirm your password',
+    submitCadastro: 'Sign up',
+    goToLogin: 'Already have an account? Login',
+
+    // Home
+    Loading: 'Loading',
+    LoggedAs: 'Logged as:',
+    TitleTickets: 'Tickets panel - User',
+    NewCall: 'Open new ticket',
+    TitleProblemPlaceholder: 'Problem title',
+    DescriptionProblemPlaceholder: 'Write your problem..',
+    CreateCAll: 'Create ticket',
+    YourCalls: 'Your tickets',
+    LoadingCalls: 'Loading tickets...',
+    NoCallFound: 'No ticket found',
+    MapChamado: 'Ticket',
+    ButtonOut: 'Logout',
+
+    // Dashboard
+    TitleAdmin: 'Control Panel - admin',
+    optionOpen: 'OPEN',
+    optionProgress: 'IN PROGRESS',
+    optionClosed: 'CLOSED',
+    optionLow:'LOW',
+    optionMedium:'MEDIUM',
+    optionHigh:'HIGH',
+    optionUrgent:'URGENT',
+    openCall:'Open by:'
+
+  },
+} as const
+
+export type TranslationKeys = keyof typeof translations.pt
