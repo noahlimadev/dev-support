@@ -19,7 +19,7 @@ function Register(){
     const handleRegister = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault()
         setError('')
-        
+
         if(password !== confirmPassword){
             setError('As senhas não conicidem')
             return
@@ -32,7 +32,7 @@ function Register(){
             localStorage.setItem('token', data.token)
             navigate('/login')
         } catch (error: any) {
-            setError(error.message)
+            setError(t('errorGeneric'))
         } finally {
             setLoading(false)
         }
@@ -51,8 +51,8 @@ function Register(){
                 </div>
 
                 {error &&  (
-                    <div className="mb-6 p-3 bg-red-500/10 border border-red-500/20 text-red/400 text-sm rounded-xl">
-                        {error}
+                    <div className="mb-6 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-xl">
+                        {t('errorGeneric')}
                     </div>
                 )}
 
@@ -75,7 +75,7 @@ function Register(){
                         placeholder={t('emailPlaceholder')}
                     />
 
-                    <Input 
+                    <Input
                         label={t('passwordLabel')}
                         type="password"
                         required

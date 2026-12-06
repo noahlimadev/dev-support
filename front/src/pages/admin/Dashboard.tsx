@@ -30,7 +30,7 @@ function Dashboard() {
             const response = await api.get('/tickets')
             setTickets(response.data)
         } catch (error) {
-            console.error('Erro ao buscar chamados', error)
+            console.error(t('errorSearchTickets'))
         } finally {
             setLoading(false)
         }
@@ -44,14 +44,14 @@ function Dashboard() {
             const response = await api.patch(`/tickets/${ticketId}`, updates)
             const updatedTicket = response.data
 
-            setTickets((prevTickets) => 
-                prevTickets.map((ticket) => 
+            setTickets((prevTickets) =>
+                prevTickets.map((ticket) =>
                     ticket.id === ticketId ? { ...ticket, ...updatedTicket} : ticket
         )
     )
 
         } catch (error) {
-            alert('Erro ao atualizar o chamado')        
+            alert(t('errorUpdateTickets'))
         }
     }
 
@@ -67,7 +67,7 @@ function Dashboard() {
                 const response = await api.get('/auth/me')
                 setUser(response.data)
             } catch (error) {
-                console.error('Erro ao carregar usuário', error)
+                console.error(t('errorLoadUser'))
                 localStorage.removeItem('token')
                 navigate('/login')
             } finally {
@@ -99,7 +99,7 @@ function Dashboard() {
 
         <div className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
             <div className="max-w-4xl mx-auto space-y-4 space-y-3">
-                
+
                 <div className="space-y-3 bg-slate-950 p-6 rounded-xl border border-slate-800/60">
                     <nav>
                         <p className="text-xl text-indigo-400">Logado como:</p>
@@ -111,7 +111,7 @@ function Dashboard() {
                             )}
                     </nav>
                 </div>
-                
+
 
                 <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-fullshadow 2xl space-y-6">
                     <h1 className="text-xl font-bold text-indigo-400">
@@ -133,7 +133,7 @@ function Dashboard() {
 
 
                                         <div className="flex items-center gap-2 shrink-0">
-                                            <select 
+                                            <select
                                                 value={ticket.status}
                                                 onChange={(e) => handleUpdateTicket(ticket.id, { status: e.target.value})}
                                                 className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"
@@ -143,7 +143,7 @@ function Dashboard() {
                                                 <option value="CLOSED">{t('optionClosed')}</option>
                                             </select>
 
-                                            <select 
+                                            <select
                                                 value={ticket.priority}
                                                 onChange={(e) => handleUpdateTicket(ticket.id, { priority: e.target.value})}
                                                 className="bg-slate-950 text-xs text-slate-200 border border-slate-800 rounded px-2 py-1"

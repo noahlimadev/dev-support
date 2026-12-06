@@ -49,8 +49,21 @@ export const translations = {
     optionMedium:'MÉDIO',
     optionHigh:'ALTO',
     optionUrgent:'URGENTE',
-    openCall:'Aberto por:'
-    
+    openCall: 'Aberto por:',
+
+    // Tickets
+    statusOpen: 'Aberto',
+    statusInProgress: 'Em andamento',
+    statusClosed: 'Fechado',
+
+    // Erros
+    errorGeneric: 'Algo deu errado. Tente novamente.',
+    errorTickets: 'Erro ao buscar chamados',
+    errorLoadUser: 'Erro ao carregar usuário',
+    errorCreateTicket: 'Erro ao criar chamado',
+    errorSearchTickets: 'Erro ao buscar chamado',
+    errorUpdateTickets: 'Erro ao atualizar tickets',
+
   },
   en: {
 
@@ -100,7 +113,21 @@ export const translations = {
     optionMedium:'MEDIUM',
     optionHigh:'HIGH',
     optionUrgent:'URGENT',
-    openCall:'Open by:'
+    openCall: 'Open by:',
+
+    // Tickets
+    statusOpen: 'Open',
+    statusInProgress: 'In progress',
+    statusClosed: 'Closed',
+
+    // Erros
+    errorGeneric: 'Something went wrong. Try again',
+    errorTickets: 'Error to load tickets',
+    errorLoadUser: 'Error to load user',
+    errorCreateTicket: 'Error to create ticket',
+    errorSearchTickets: 'Error to search tickets',
+    errorUpdateTickets: 'Error to update tickets',
+
 
   },
 } as const

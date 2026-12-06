@@ -26,15 +26,15 @@ function Login(){
             // redirecionar os roles para os devidos paths
             if (data.user.role === 'CLIENT') {
                 navigate('/home')
-            } 
-            
+            }
+
             if(data.user.role === 'ADMIN'){
                 navigate('/admin/dashboard')
-            } 
-        
+            }
+
 
         } catch (error:any) {
-            setError(error.message)
+            setError(t("errorGeneric"))
         } finally {
             setLoading(false)
         }
@@ -82,7 +82,7 @@ function Login(){
 
                 {error && (
                     <div className="mb-6 p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-sm rounded-xl">
-                        {error}
+                        {t('errorGeneric')}
                     </div>
                 )}
 
@@ -98,7 +98,7 @@ function Login(){
 
                     <Input
                         label={t('passwordLabel')}
-                        type="password" 
+                        type="password"
                         required
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}

@@ -7,7 +7,6 @@ import {AdminRoute} from './components/AdminRoute'
 import { PublicRoute } from "./components/PublicRoute";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
-// Alterar os idiomas nos erros também
 
 function App(){
 
@@ -20,8 +19,8 @@ function App(){
                     <Route element={<PublicRoute />}>
                         <Route path="/" element={<Navigate to="/login" replace />} />
                         <Route path="/login" element={<Login/>}/ >
-                        <Route path="/register" element={<Register/>}/ >          
-                    </Route>                 
+                        <Route path="/register" element={<Register/>}/ >
+                    </Route>
 
                     {/* Rota cliente */}
                     <Route path="/home" element={<Home/>}/ >
@@ -32,8 +31,8 @@ function App(){
                     </Route>
 
                     <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes> 
-            </BrowserRouter>         
+                </Routes>
+            </BrowserRouter>
         </LanguageProvider>
 
     )
