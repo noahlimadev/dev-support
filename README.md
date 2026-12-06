@@ -1,7 +1,6 @@
 # Dev Support
-Seguinte, quando vc for usar em um pc novo, depois de instalar o nodejs + reactjs + postgresql com as dependências(npm install), configura o prisma com o comando incial dele: 
-
+Agora como roda via docker, é só instalar o docker
 ```
-npx prisma migrate dev
+docker compose up -d
 ```
-Depois disso pode rodar localmente!
+Configurar o .env e divirta-se!
