@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { apiRequest } from "../../services/api";
 import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
 import { useLanguage } from "../../contexts/LanguageContext";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 function Register(){
 
@@ -14,11 +15,18 @@ function Register(){
     const [confirmPassword, setConfirmPassword] = useState('')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
+    const [captchaToken, setCaptchaToken ] = useState<string | null>(null)
+    const turnstileRef = useRef<TurnstileInstance | undefined>(undefined)
     const navigate = useNavigate()
 
     const handleRegister = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault()
         setError('')
+
+        if (!captchaToken) {
+            alert(t('errorCaptchaRequired'))
+            return
+        }
 
         if(password !== confirmPassword){
             setError('As senhas não conicidem')
@@ -28,10 +36,12 @@ function Register(){
         setLoading(true)
 
         try {
-            const data = await apiRequest('/auth/register', 'POST', { name, email, password})
+            const data = await apiRequest('/auth/register', 'POST', { name, email, password, captchaToken})
             localStorage.setItem('token', data.token)
             navigate('/login')
         } catch (error: any) {
+            turnstileRef.current?.reset()
+            setCaptchaToken(null)
             setError(t('errorGeneric'))
         } finally {
             setLoading(false)
@@ -93,7 +103,17 @@ function Register(){
                         placeholder={t('confirmaSenha')}
                     />
 
-                    <Button loading={loading}>{t('submitCadastro')}</Button>
+                    <div className="my-4 flex justify-center">
+                        <Turnstile
+                        siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                        onSuccess={(token) => setCaptchaToken(token)}
+                        onExpire={() => setCaptchaToken(null)}
+                        onError={() => setCaptchaToken(null)}
+                        options={{ theme: 'dark' }}
+                        />
+                    </div>
+
+                    <Button loading={loading} disabled={!captchaToken} >{t('submitCadastro')}</Button>
                 </form>
 
                 <div className="text-center mt-6">

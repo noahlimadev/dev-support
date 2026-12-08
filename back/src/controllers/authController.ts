@@ -3,6 +3,7 @@ import bcypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import { prisma } from '../lib/prisma.js'
 import { registerSchema, loginSchema } from '../schemas/authSchema.js'
+import { verifyTurnstileToken } from '../middlewares/verifyTurnstile.js'
 
 function getJWTSecret(): string {
     const secret = process.env.JWT_SECRET
@@ -14,7 +15,12 @@ function getJWTSecret(): string {
 
 export async function register(req: Request, res: Response){
     try {
-        const data = registerSchema.parse(req.body)
+        const { captchaToken, ...data } = registerSchema.parse(req.body)
+
+        const isHuman = await verifyTurnstileToken(captchaToken, req.ip)
+        if(!isHuman) {
+            return res.status(403).json({ error: 'Falha na verificação CAPTCHA'})
+        }
 
         const userExists = await prisma.user.findFirst({ where: { email: data.email} })
         if (userExists) {
@@ -47,7 +53,12 @@ export async function register(req: Request, res: Response){
 
 export async function login(req: Request, res: Response) {
     try {
-        const data = loginSchema.parse(req.body)
+        const { captchaToken, ...data } = loginSchema.parse(req.body)
+
+        const isHuman = await verifyTurnstileToken(captchaToken, req.ip)
+        if(!isHuman) {
+            return res.status(403).json({ error: 'Falha na verificação CAPTCHA'})
+        }
 
         const user = await prisma.user.findFirst({ where: { email: data.email } })
         if(!user){

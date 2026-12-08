@@ -7,6 +7,7 @@ import {AdminRoute} from './components/AdminRoute'
 import { PublicRoute } from "./components/PublicRoute";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
+// Contas serem apagadas depois de determinado momento(7,14 dias?)
 
 function App(){
 

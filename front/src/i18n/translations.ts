@@ -64,6 +64,9 @@ export const translations = {
     errorSearchTickets: 'Erro ao buscar chamado',
     errorUpdateTickets: 'Erro ao atualizar tickets',
 
+    // Captcha
+    errorCaptchaRequired:'Por favor, complete a verificação de segurança',
+
   },
   en: {
 
@@ -127,6 +130,9 @@ export const translations = {
     errorCreateTicket: 'Error to create ticket',
     errorSearchTickets: 'Error to search tickets',
     errorUpdateTickets: 'Error to update tickets',
+
+    // Captcha
+    errorCaptchaRequired:'Please, complete the security verification',
 
 
   },

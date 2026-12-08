@@ -7,9 +7,12 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
+
+ARG VITE_TURNSTILE_SITE_KEY
+ENV VITE_TURNSTILE_SITE_KEY=${VITE_TURNSTILE_SITE_KEY}
+
 RUN npm run build
 
-# Etapa 2: Servir com Nginx
 FROM nginx:alpine
 
 COPY --from=builder /app/dist /usr/share/nginx/html

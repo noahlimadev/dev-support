@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
 import { Input } from '../components/Input'
 import { Button } from "../components/Button";
 import { useLanguage } from "../contexts/LanguageContext";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 function Login(){
 
@@ -12,6 +13,8 @@ function Login(){
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
+    const [captchaToken, setCaptchaToken ] = useState<string | null>(null)
+    const turnstileRef = useRef<TurnstileInstance | undefined>(undefined)
     const navigate = useNavigate()
 
     const handleLogin = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -19,8 +22,13 @@ function Login(){
         setError('')
         setLoading(true)
 
+        if (!captchaToken) {
+          alert(t('errorCaptchaRequired'))
+          return
+          }
+
         try {
-            const data = await apiRequest('/auth/login', 'POST', { email, password})
+            const data = await apiRequest('/auth/login', 'POST', { email, password, captchaToken})
             localStorage.setItem('token', data.token)
 
             // redirecionar os roles para os devidos paths
@@ -34,6 +42,8 @@ function Login(){
 
 
         } catch (error:any) {
+            turnstileRef.current?.reset()
+            setCaptchaToken(null)
             setError(t("errorGeneric"))
         } finally {
             setLoading(false)
@@ -105,7 +115,17 @@ function Login(){
                         placeholder={t('passwordPlaceholder')}
                     />
 
-                    <Button loading={loading}>{t('submitButton')}</Button>
+                    <div className="my-4 flex justify-center">
+                      <Turnstile
+                            siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                            onSuccess={(token) => setCaptchaToken(token)}
+                            onExpire={() => setCaptchaToken(null)}
+                            onError={() => setCaptchaToken(null)}
+                            options={{theme: 'dark'}}
+                      />
+                    </div>
+
+                    <Button loading={loading} disabled={!captchaToken}>{t('submitButton')}</Button>
                 </form>
 
                 <div className="text-center mt-6">
