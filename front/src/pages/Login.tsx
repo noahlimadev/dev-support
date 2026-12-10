@@ -51,7 +51,13 @@ function Login(){
     }
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+        <div className="flex-col gap-10 min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
+
+            <div className="text-center mt-6 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+                     <div>{t('WarningTitle')}</div>   
+                    <div>{t('WarningAccount')}</div>
+            </div>
+
             <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl max-w-md shadow-2xl">
 
 
@@ -135,6 +141,22 @@ function Login(){
                 </div>
 
             </div>
+
+
+            <div className="block text-center text-gray-500">
+                <div>{t('WarningProject')}</div>
+                <div>
+                    <a
+                        href="https://github.com/noahlimadev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="no-underline font-semibold hover:text-amber-100"
+                    >
+                        {t('WarningProjectLink')}
+                    </a>
+                </div>
+            </div>
+
         </div>
 
     )

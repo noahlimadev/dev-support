@@ -67,6 +67,12 @@ export const translations = {
     // Captcha
     errorCaptchaRequired:'Por favor, complete a verificação de segurança',
 
+    // Avisos,
+    WarningTitle: 'Ambiente de Demonstração',
+    WarningAccount: 'Contas criadas na plataforma são removidas automaticamente após 7 dias para manutenção do sistema.',
+    WarningProject: 'Esse é um projeto de portfolio de codigo aberto feito por Noah Lima',
+    WarningProjectLink:'Codigo aqui'
+
   },
   en: {
 
@@ -133,6 +139,12 @@ export const translations = {
 
     // Captcha
     errorCaptchaRequired:'Please, complete the security verification',
+
+    // Avisos,
+    WarningTitle: 'Demo Enviroment',
+    WarningAccount: 'Accounts created on the platform are automatically removed after 7 days for system maintenance',
+    WarningProject: 'This is an open-source portfolio project created by Noah Lima.',
+    WarningProjectLink:'Code here'
 
 
   },

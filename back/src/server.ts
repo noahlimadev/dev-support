@@ -7,6 +7,7 @@ import { prisma } from './lib/prisma.js'
 import tickerRoutes from './routes/ticketRoutes.js'
 import bcrypt from 'bcrypt'
 import { Server } from 'socket.io'
+import { startUserCleanupJob } from './jobs/cleanupUsers.js'
 
 const app = express()
 app.use(cors())
@@ -75,5 +76,6 @@ createDefaultAdmin()
 const PORT = process.env.PORT
 
 httpServer.listen(PORT, () => {
+    startUserCleanupJob()
     console.log(`Servidor rodando na porta ${PORT}`)
 })
