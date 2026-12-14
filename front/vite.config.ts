@@ -12,6 +12,9 @@ export default defineConfig(({ mode }) => {
       'import.meta.env.TURNSTILE_SITE_KEY': JSON.stringify(
         env.TURNSTILE_SITE_KEY || process.env.TURNSTILE_SITE_KEY
       ),
+      'import.meta.env.API_URL': JSON.stringify(
+        env.API_URL || process.env.API_URL
+      ),
     },
   }
 })
