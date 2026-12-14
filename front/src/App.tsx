@@ -7,8 +7,6 @@ import {AdminRoute} from './components/AdminRoute'
 import { PublicRoute } from "./components/PublicRoute";
 import { LanguageProvider } from "./contexts/LanguageContext";
 
-//
-
 function App(){
 
 
