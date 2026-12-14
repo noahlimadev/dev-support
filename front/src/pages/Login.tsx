@@ -126,7 +126,7 @@ function Login(){
                             siteKey={import.meta.env.TURNSTILE_SITE_KEY}
                             onSuccess={(token) => setCaptchaToken(token)}
                             onExpire={() => setCaptchaToken(null)}
-                            onError={() => console.error('Erro Turnstile')}
+                            onError={(errorCode) => console.error('Erro Turnstile:', errorCode)}
                             options={{theme: 'dark'}}
                       />
                     </div>
