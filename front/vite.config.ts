@@ -15,6 +15,9 @@ export default defineConfig(({ mode }) => {
       'import.meta.env.API_URL': JSON.stringify(
         env.API_URL || process.env.API_URL
       ),
+      'import.meta.env.SOCKET_URL': JSON.stringify(
+        env.SOCKET_URL || process.env.SOCKET_URL
+      ),
     },
   }
 })
