@@ -105,7 +105,7 @@ function Register(){
 
                     <div className="my-4 flex justify-center">
                         <Turnstile
-                        siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                        siteKey={import.meta.env.TURNSTILE_SITE_KEY}
                         onSuccess={(token) => setCaptchaToken(token)}
                         onExpire={() => setCaptchaToken(null)}
                         onError={() => setCaptchaToken(null)}
