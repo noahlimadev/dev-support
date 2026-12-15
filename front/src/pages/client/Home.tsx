@@ -132,8 +132,8 @@ function Home(){
                 </div>
 
                 <div className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
-                            {t('WarningTitle')}
-                            {t('WarningAccount')}
+                            <div className="text-center font-bold">{t('WarningTitle')}</div>
+                            <div className="text-center">{t('WarningAccount')}</div>
                 </div>
 
                 <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl w-full shadow-2xl space-y-6">
