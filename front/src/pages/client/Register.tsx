@@ -40,9 +40,9 @@ function Register(){
             localStorage.setItem('token', data.token)
             navigate('/login')
         } catch (error: any) {
-            turnstileRef.current?.reset()
-            setCaptchaToken(null)
             setError(t('errorGeneric'))
+            setCaptchaToken(null)
+            turnstileRef.current?.reset()
         } finally {
             setLoading(false)
         }
@@ -105,11 +105,12 @@ function Register(){
 
                     <div className="my-4 flex justify-center">
                         <Turnstile
-                        siteKey={import.meta.env.TURNSTILE_SITE_KEY}
-                        onSuccess={(token) => setCaptchaToken(token)}
-                        onExpire={() => setCaptchaToken(null)}
-                        onError={() => setCaptchaToken(null)}
-                        options={{ theme: 'dark' }}
+                            ref={turnstileRef}
+                            siteKey={import.meta.env.TURNSTILE_SITE_KEY}
+                            onSuccess={(token) => setCaptchaToken(token)}
+                            onExpire={() => setCaptchaToken(null)}
+                            onError={() => setCaptchaToken(null)}
+                            options={{ theme: 'dark' }}
                         />
                     </div>
 
