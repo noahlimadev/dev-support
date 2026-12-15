@@ -147,7 +147,7 @@ function Login(){
                 <div>{t('WarningProject')}</div>
                 <div>
                     <a
-                        href="https://github.com/noahlimadev"
+                        href="https://github.com/noahlimadev/dev-support"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="no-underline font-semibold hover:text-amber-100"
