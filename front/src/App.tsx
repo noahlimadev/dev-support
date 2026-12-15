@@ -17,7 +17,7 @@ function App(){
                 <Routes>
                     {/* Rotas públicas */}
                     <Route element={<PublicRoute />}>
-                        <Route path="/" element={<Navigate to="/warning" replace />} />
+                        <Route path="/" element={<Navigate to="/login" replace />} />
                         <Route path="/login" element={<Login/>}/ >
                         <Route path="/register" element={<Register/>}/ >
                         <Route path='/warning' element={<Warning />} />
