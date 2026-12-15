@@ -39,6 +39,8 @@ export const translations = {
     NoCallFound: 'Nenhum chamado encontrado',
     MapChamado: 'Chamado',
     ButtonOut: 'Sair da conta',
+    waitCooldown: 'Aguarde',
+    SendingTicket: 'Enviando',
 
     // Dashboard
     TitleAdmin: 'Painel de controle - admin',
@@ -71,7 +73,9 @@ export const translations = {
     WarningTitle: 'Ambiente de Demonstração',
     WarningAccount: 'Contas criadas na plataforma são removidas automaticamente após 7 dias para manutenção do sistema.',
     WarningProject: 'Esse é um projeto de portfolio de codigo aberto feito por Noah Lima',
-    WarningProjectLink:'Codigo aqui'
+    WarningProjectLink:'Codigo aqui',
+
+    WebWarning: 'Site em manuntenção'
 
   },
   en: {
@@ -112,6 +116,8 @@ export const translations = {
     NoCallFound: 'No ticket found',
     MapChamado: 'Ticket',
     ButtonOut: 'Logout',
+    waitCooldown: 'Please wait',
+    SendingTicket: 'Sending',
 
     // Dashboard
     TitleAdmin: 'Control Panel - admin',
@@ -144,8 +150,9 @@ export const translations = {
     WarningTitle: 'Demo Enviroment',
     WarningAccount: 'Accounts created on the platform are automatically removed after 7 days for system maintenance',
     WarningProject: 'This is an open-source portfolio project created by Noah Lima.',
-    WarningProjectLink:'Code here'
+    WarningProjectLink:'Code here',
 
+    WebWarning: 'Website under maintenance'
 
   },
 } as const

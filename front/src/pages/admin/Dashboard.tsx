@@ -98,7 +98,7 @@ function Dashboard() {
     return(
 
         <div className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
-            <div className="max-w-4xl mx-auto space-y-4 space-y-3">
+            <div className="max-w-4xl mx-auto space-y-4">
 
                 <div className="space-y-3 bg-slate-950 p-6 rounded-xl border border-slate-800/60">
                     <nav>

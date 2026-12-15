@@ -9,14 +9,14 @@ export function TicketDescription({ text, limit = 140}: TicketDescriptionProps) 
     const [expanded, setExpanded] = useState(false)
 
     if(text.length <= limit){
-        return <p className="text-sm text-slate-400 break-words">{text}</p>
+        return <p className="text-sm text-slate-400 wrap-break-word">{text}</p>
     }
 
     const displayedText = expanded? text: `${text.slice(0, limit).trim()}...`
 
     return (
         <div className="space-y-1">
-            <p className="text-sm text-slate-400 break-words">{displayedText}</p>
+            <p className="text-sm text-slate-400 wrap-break-word">{displayedText}</p>
             <button
                 type="button"
                 onClick={() => setExpanded((prev) => !prev)}

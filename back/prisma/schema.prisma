@@ -27,10 +27,10 @@ model User {
 
 model Ticket {
   id          String   @id @default(uuid())
-  title       String
-  description String
-  status      String   @default("OPEN") // OPEN, IN_PROGRESS, CLOSED
-  priority    String   @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  title       String   @db.VarChar(150)
+  description String   @db.VarChar(1000)
+  status      String   @default("OPEN")
+  priority    String   @default("MEDIUM")
   userId      String
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt   DateTime @default(now())

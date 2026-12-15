@@ -23,6 +23,8 @@ function Home(){
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')
     const [loading, setLoading] = useState(true)
+    const [isSubmitting, setIsSubmitting] = useState(false)
+    const [cooldown, setCooldown] = useState(0)
     const navigate = useNavigate()
 
     const fetchTickets = async () => {
@@ -35,6 +37,18 @@ function Home(){
             setLoading(false)
         }
     }
+
+    useEffect(() => {
+
+        if(cooldown <= 0) return
+
+        const timer = setInterval(() => {
+            setCooldown((prev) => prev -1)
+        }, 1000)
+
+        return () => clearInterval(timer)
+
+    }, [cooldown])
 
     useEffect(() => {
         const token = localStorage.getItem('token')
@@ -83,10 +97,15 @@ function Home(){
     const handleCreateTicket = async (e: React.SyntheticEvent<HTMLFormElement>) => {
         e.preventDefault()
 
+        if(isSubmitting || cooldown > 0) return
+
+        setIsSubmitting(true)
+
         try {
             const response = await api.post('/tickets', {title, description})
             setTitle('')
             setDescription('')
+            setCooldown(5)
 
             if (response.data?.id) {
                 setTickets((prev) => [response.data, ...prev])
@@ -96,6 +115,8 @@ function Home(){
 
         } catch (error) {
             alert(t('errorCreateTicket'))
+        } finally {
+            setIsSubmitting(false)
         }
     }
 
@@ -117,7 +138,7 @@ function Home(){
     return(
 
         <div className="min-h-screen bg-slate-950 text-slate-100 py-10 px-4">
-            <div className="max-w-4xl mx-auto space-y-4 space-y-3">
+            <div className="max-w-4xl mx-auto space-y-4">
 
                 <div className="space-y-3 bg-slate-950 p-6 rounded-xl border border-slate-800/60">
                     <nav>
@@ -152,19 +173,29 @@ function Home(){
                             type="text"
                             placeholder={t('TitleProblemPlaceholder')}
                             value={title}
+                            maxLength={150}
                             onChange={(e) => setTitle(e.target.value)}
                             className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
                             required
                         />
                         <textarea
-                            placeholder={t('TitleProblemPlaceholder')}
+                            placeholder={t('DescriptionProblemPlaceholder')}
                             value={description}
+                            maxLength={1000}
                             onChange={(e) => setDescription(e.target.value)}
                             className="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-lg text-slate-100"
                             required
                         />
-                        <Button type="submit">
-                            {t('CreateCAll')}
+                        <span className="text-xs text-zinc-400 text-right block">
+                            {description.length}/1000
+                        </span>
+                        <Button type="submit"  disabled={isSubmitting || cooldown > 0} className="disabled:opacity-50 disabled:cursor-not-allowed">
+                            {cooldown > 0 
+                                ? `${t('waitCooldown')} (${cooldown}s)`
+                                : isSubmitting
+                                ? t('SendingTicket')
+                                : t('CreateCAll')
+                            }
                         </Button>
                     </form>
                 </div>

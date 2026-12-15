@@ -6,6 +6,7 @@ import Dashboard from "./pages/admin/Dashboard";
 import {AdminRoute} from './components/AdminRoute'
 import { PublicRoute } from "./components/PublicRoute";
 import { LanguageProvider } from "./contexts/LanguageContext";
+import Warning from "./pages/Warning";
 
 function App(){
 
@@ -16,9 +17,10 @@ function App(){
                 <Routes>
                     {/* Rotas públicas */}
                     <Route element={<PublicRoute />}>
-                        <Route path="/" element={<Navigate to="/login" replace />} />
+                        <Route path="/" element={<Navigate to="/warning" replace />} />
                         <Route path="/login" element={<Login/>}/ >
                         <Route path="/register" element={<Register/>}/ >
+                        <Route path='/warning' element={<Warning />} />
                     </Route>
 
                     {/* Rota cliente */}
